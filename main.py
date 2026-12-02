@@ -142,7 +142,7 @@ def train_bayes_model(x_train, y_train, x_val, y_val):
     x_val_selected = pd.DataFrame(x_val_selected, columns = selected_genes, index = x_val.index)
 
     # Values of var_smoothing
-    smoothing_values = [1e-12, 1e-11, 1e-10, 1e-9, 1e-8, 1e-7, 1e-6]
+    smoothing_values = [1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1]
 
     smoothing_results = {}
 
@@ -202,7 +202,7 @@ def train_bayes_model(x_train, y_train, x_val, y_val):
 
     print("\nVar_Smoothing had no meaningful improvement therefor the default value was retained.")
 
-    print("\nFinal Gaussian Naive Bayes Model:")
+    print("\nFinal Gaussian Naive Bayes Model (Validation Set):")
     print("Number of genes:", best_k)
     print("Var smoothing:", best_bayes_model.var_smoothing)
     print(f"Validation Macro F1-score: {best_score:.10f}")
@@ -215,7 +215,7 @@ def train_tree_model(x_train, y_train, x_val, y_val):
     print()
 
     # Max depth and minimum samples required to split a node.
-    depth_values = [5, 10, 15, 20, None]
+    depth_values = [1, 2, 3, 5, None]
     split_values = [2, 5, 10, 20]
 
     # Setting a default best tree.
@@ -256,7 +256,7 @@ def train_tree_model(x_train, y_train, x_val, y_val):
     # Display both Decision Tree tuning experiments.
     plot_dt_tuning(depth_values, split_values, dt_results)
 
-    print("\nBest Decision Tree Configuration:")
+    print("\nBest Decision Tree Configuration (Validation Set):")
     print(f"max_depth: {best_depth}")
     print(f"min_samples_split: {best_split}")
     print(f"Validation Macro F1-score: {best_tree_score:.10f}")
@@ -308,7 +308,7 @@ def main():
     tree_test_accuracy = accuracy_score(y_test, tree_predictions)
 
     # Final Test Results
-    print("\n---------- Final Test Results ----------")
+    print("\n---------- Final Test Results (Test Set) ----------")
 
     print("\nGaussian Naive Bayes:")
     print(f"Macro F1-score: {bayes_test_f1:.10f}")
